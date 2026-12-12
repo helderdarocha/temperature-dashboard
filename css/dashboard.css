@@ -20,6 +20,10 @@ button#start {
 button#start:disabled { background: #567; color: #9ab; cursor: default; }
 .year-display { font-size: 56px; font-weight: bold; line-height: 1.1; margin-bottom: 8px; }
 .speed { margin-left: 16px; font-size: 13px; color: #9ab; }
+.baseline { border: 0; padding: 0; margin: 0 0 12px; }
+.baseline legend { font-size: 13px; color: #9ab; padding: 0; margin-bottom: 4px; }
+.baseline label { display: inline-block; margin: 0 12px 4px 0; cursor: pointer; white-space: nowrap; }
+.baseline input { accent-color: #4a9; vertical-align: -2px; }
 .speed input { vertical-align: middle; width: 120px; }
 
 /* Phones and other narrow/portrait screens: one column, charts stacked, text pane first */
@@ -36,4 +40,5 @@ button#start:disabled { background: #567; color: #9ab; cursor: default; }
     button#start { padding: 12px 20px; }
     .speed { display: block; margin: 12px 0 0; }
     .speed input { width: 60%; }
+    .baseline label { display: block; margin: 0 0 8px; }
 }

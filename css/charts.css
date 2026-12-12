@@ -19,3 +19,6 @@ svg .chart text, svg .label { fill: #abc; }
 .radial .domain, .radial circle, .radial .grid { stroke: #567; }
 .radial text { fill: #abc; }
 .radial .grid.zero { stroke: #d66; }
+
+.refs line, .refs circle { stroke: #fb4; stroke-width: 1.5px; stroke-dasharray: 6 4; fill: none; pointer-events: none; }
+.refs text { fill: #fb4; font-size: 12px; font-weight: bold; paint-order: stroke; stroke: #234; stroke-width: 3px; pointer-events: none; }

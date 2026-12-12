@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Global temperatures dashboard</title>
-    <meta name="description" content="Interactive D3.js dashboard of monthly global temperature anomalies from 1940 to 2026 (ERA5, Copernicus, relative to 1951–1980): a time series, one line per year, and a climate spiral.">
+    <meta name="description" content="Interactive D3.js dashboard of monthly global temperature anomalies from 1940 to 2026 (ERA5, Copernicus): a time series, one line per year, and a climate spiral, compared with the 1951–1980, 1991–2020 or pre-industrial (1850–1900) average.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Global temperature anomalies, 1940–2026">
-    <meta property="og:description" content="Interactive D3.js dashboard of monthly global temperature anomalies from 1940 to 2026 (ERA5, Copernicus, relative to 1951–1980): a time series, one line per year, and a climate spiral.">
+    <meta property="og:description" content="Interactive D3.js dashboard of monthly global temperature anomalies from 1940 to 2026 (ERA5, Copernicus): a time series, one line per year, and a climate spiral, compared with the 1951–1980, 1991–2020 or pre-industrial (1850–1900) average.">
     <meta property="og:url" content="https://helderdarocha.github.io/temperature-dashboard/">
     <meta property="og:image" content="https://helderdarocha.github.io/temperature-dashboard/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -27,19 +27,29 @@
         <div id="year" class="year-display">&nbsp;</div>
         <h2>About this dashboard</h2>
         <p>The three charts show the same data: monthly global temperature anomalies (in ˚C) relative to the
-           1951–1980 average, from <span class="first-year"></span> to <span class="last-year"></span>.</p>
+           <span class="baseline-name">1951–1980</span> average, from <span class="first-year"></span> to <span class="last-year"></span>.</p>
+        <fieldset class="baseline">
+            <legend>Compare with the average of</legend>
+            <label><input type="radio" name="baseline" value="1951-1980" checked> 1951–1980 <small>(NASA GISS)</small></label>
+            <label><input type="radio" name="baseline" value="1991-2020"> 1991–2020 <small>(Copernicus)</small></label>
+            <label><input type="radio" name="baseline" value="1850-1900"> 1850–1900 <small>(pre-industrial, as in the news)</small></label>
+        </fieldset>
+        <p class="refs-note" hidden>The dashed lines mark 1.5 ˚C and 2 ˚C above pre-industrial levels, the limits
+           in the Paris Agreement (which refer to long-term averages, not single months).</p>
+        <p><button id="start">Start animation</button>
+           <label class="speed">Speed
+               <input type="range" id="speed" min="0.5" max="10" step="0.5" value="2">
+               <span id="speed-label">2 years/s</span></label></p>
         <p><b>Whole period:</b> all months in a single time series. <b>By month:</b> each year is a line over
            Jan–Dec. <b>Spiral:</b> each year is a closed loop around the clock; warmer years
            (red) are further from the center than cooler ones (blue).</p>
         <p>Press the button to animate year by year; all three charts advance together. After the
            animation, hover over a year's line to highlight it everywhere.</p>
         <p>The charts were coded using D3.js.</p>
-        <p><button id="start">Start animation</button>
-           <label class="speed">Speed
-               <input type="range" id="speed" min="0.5" max="10" step="0.5" value="2">
-               <span id="speed-label">2 years/s</span></label></p>
-        <p><small>Data from ERA5 (Copernicus), relative to the 1951–1980 baseline. Source:
-           <a href="https://ourworldindata.org/grapher/global-temperature-anomalies-by-month">Our World in Data</a></small></p>
+        <p><small>Data from ERA5 (Copernicus), relative to the <span class="baseline-name">1951–1980</span> baseline. Source:
+           <a href="https://ourworldindata.org/grapher/global-temperature-anomalies-by-month">Our World in Data</a>
+           and the <a href="https://climate.copernicus.eu/surface-air-temperature-november-2026">C3S Climate Bulletin</a>.
+           Pre-industrial values add Copernicus's offset for each month (0.80–0.96 ˚C) to the 1991–2020 anomalies.</small></p>
     </section>
 </div>
 <script type="module" src="./dashboard.js"></script>

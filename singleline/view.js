@@ -1,6 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import * as utils from "../js/lib/chart-utils.js";
-import {createSvg, isValid, fraction} from "../js/common.js";
+import {createSvg, isValid, fraction, drawRefLines} from "../js/common.js";
 
 let clipCount = 0;
 
@@ -39,6 +39,7 @@ export function singleLineChart(container, data, {width = 800, height = 500, mar
         .showHorizontalGrid(true)
         .xLabel("Years").yLabel("Anomaly (˚C)")();
 
+    drawRefLines(view, data.refs ?? [], scale.temp, 0, innerWidth);
 
     return {
         setProgress(p) {

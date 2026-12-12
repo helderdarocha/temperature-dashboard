@@ -1,6 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import * as utils from "../js/lib/chart-utils.js";
-import {createSvg, revealYearPaths, highlightYearPath, bindHover} from "../js/common.js";
+import {createSvg, revealYearPaths, highlightYearPath, bindHover, drawRefLines} from "../js/common.js";
 
 /** One line per year over the months of the year. Returns {setProgress(p), highlight(year)}. */
 export function multilineChart(container, data, {width = 800, height = 500, margin = {left: 75, right: 50, top: 50}, onHover} = {}) {
@@ -18,6 +18,8 @@ export function multilineChart(container, data, {width = 800, height = 500, marg
         .y(d => scale.temp(d[1]))
         .defined(d => d[1] !== null && !isNaN(d[1]))
         .curve(d3.curveCatmullRom);
+
+    drawRefLines(chart, data.refs ?? [], scale.temp, margin.left, width - margin.right);
 
     const lines = chart.selectAll("g.line").data(years).join("g").attr("class", "line");
     const paths = lines.append("path")

@@ -30,6 +30,7 @@ export function createAnimation(charts, data, {speed = 2, onStart, onEnd, onProg
                 }
             });
         },
+        stop() { timer?.stop(); timer = null; },
         finish() { render(total); }
     };
 }

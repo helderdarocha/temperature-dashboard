@@ -1,6 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import * as utils from "../js/lib/chart-utils.js";
-import {BACKGROUND, createSvg, revealYearPaths, highlightYearPath, bindHover} from "../js/common.js";
+import {BACKGROUND, createSvg, revealYearPaths, highlightYearPath, bindHover, drawRefCircles} from "../js/common.js";
 
 /** Radial chart: one closed line per year. Returns {setProgress(p), highlight(year)}. */
 export function spiralChart(container, data, {width = 600, height = 600, margin = 30, onHover} = {}) {
@@ -20,6 +20,8 @@ export function spiralChart(container, data, {width = 600, height = 600, margin 
         .angle((d, i) => scaleAngle(i))
         .radius(d => scaleRadius(d[1]))
         .defined(d => d[1] !== null && !isNaN(d[1]));
+
+    drawRefCircles(chart, data.refs ?? [], scaleRadius);
 
     const lines = chart.selectAll("g.line").data(closed).join("g").attr("class", "line");
     const paths = lines.append("path")

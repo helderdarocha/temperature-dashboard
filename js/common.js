@@ -50,6 +50,26 @@ export function highlightYearPath(paths, year) {
          .classed("selected", d => d[0] === year);
 }
 
+/** Dashed horizontal reference lines (e.g. 1.5 ˚C and 2 ˚C) across a cartesian chart. */
+export function drawRefLines(container, refs, yScale, x0, x1) {
+    const g = container.append("g").attr("class", "refs")
+        .selectAll("g").data(refs).join("g")
+        .attr("transform", d => `translate(0,${yScale(d)})`);
+    g.append("line").attr("x1", x0).attr("x2", x1);
+    g.append("text").attr("x", x1 - 4).attr("y", -5).attr("text-anchor", "end").text(d => `${d} ˚C`);
+}
+
+/** Dashed reference circles (e.g. 1.5 ˚C and 2 ˚C) on a radial chart centered at the origin. */
+export function drawRefCircles(container, refs, rScale) {
+    const angle = Math.PI / 12; // half a month after January
+    const g = container.append("g").attr("class", "refs").selectAll("g").data(refs).join("g");
+    g.append("circle").attr("r", rScale);
+    g.append("text")
+        .attr("x", d => (rScale(d) + 4) * Math.sin(angle))
+        .attr("y", d => -(rScale(d) + 4) * Math.cos(angle))
+        .text(d => `${d} ˚C`);
+}
+
 export function bindHover(lines, onHover) {
     lines.on("mouseover", (event, d) => onHover?.(d[0]))
          .on("mouseout", () => onHover?.(null));
